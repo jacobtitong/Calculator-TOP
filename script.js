@@ -2,6 +2,18 @@ let number = "";
 
 const calculator = document.querySelector("#calculator-container");
 const allNumbers = calculator.querySelectorAll(".number");
+const decimal = calculator.querySelector(".available");
+
+decimal.addEventListener('click', (e) => {
+    if (!e.target.classList.contains('available')) {
+        return;
+    }
+
+    number += e.target.textContent;
+    console.log(number);
+    e.target.classList.toggle('available');
+})
+
 
 allNumbers.forEach(button => {
     button.addEventListener('click', (e) => {
