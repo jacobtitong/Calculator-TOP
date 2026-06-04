@@ -4,6 +4,7 @@ const calculator = document.querySelector("#calculator-container");
 const allNumbers = calculator.querySelectorAll(".number");
 const decimal = calculator.querySelector(".available");
 const allOperators = calculator.querySelectorAll(".operator");
+const equalButton = calculator.querySelector("#equal-button");
 
 // Allows decimal button to be used once in a number
 decimal.addEventListener('click', (e) => {
@@ -33,7 +34,7 @@ allOperators.forEach(button => {
         if (operand1 === undefined || operand1 === "") {
             operand1 = number;
             number = "";
-        } else {
+        } else if (operand1 !== undefined || operand !== "") {
             operand2 = number;
             number = "";
             // Will only work when another operator is clicked
@@ -42,6 +43,23 @@ allOperators.forEach(button => {
         operation = e.target.id;
     })
 })
+
+equalButton.addEventListener('click', (e) => {
+    if (operand1 === undefined || operand1 === "") {
+        return;
+    }
+
+    operand2 = number;
+    number = "";
+    operate(Number(operand1), Number(operand2), operation);
+
+    // Clears everything after hitting the equal button and getting the final result
+    operand1 = "";
+    operand2 = "";
+    operation = "";
+})
+
+
 
 
 function operate(num1, num2, operation) {
