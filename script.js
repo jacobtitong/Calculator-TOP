@@ -161,6 +161,9 @@ function operate(num1, num2, operation) {
     let result;
     switch (operation) {
         case 'division-button':
+            if (num2 === 0) {
+                return "Error";
+            }
             result = division(num1, num2);
             break;
         case 'multiplication-button':
