@@ -34,7 +34,7 @@ allOperators.forEach(button => {
         if (operand1 === undefined || operand1 === "") {
             operand1 = number;
             number = "";
-        } else if (operand1 !== undefined || operand !== "") {
+        } else if (operand1 !== undefined || operand1 !== "") {
             operand2 = number;
             number = "";
             // Will only work when another operator is clicked
