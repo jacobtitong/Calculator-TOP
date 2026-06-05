@@ -49,6 +49,8 @@ allOperators.forEach(button => {
             number = "";
             // Will only work when another operator is clicked
             operand1 = operate(Number(operand1), Number(operand2), operation);
+            mainDisplay = operand1 + e.target.textContent;
+            primaryDisplay.textContent = mainDisplay;
         }
         operation = e.target.id;
     })
@@ -90,7 +92,6 @@ function operate(num1, num2, operation) {
             result = addition(num1, num2);
             break;
     }
-    console.log(result);
     return result;
 }
 
