@@ -3,7 +3,7 @@ let mainDisplay = "";
 
 const calculator = document.querySelector("#calculator-container");
 const allNumbers = calculator.querySelectorAll(".number");
-const decimal = calculator.querySelector(".available");
+const decimal = calculator.querySelector("#decimal");
 const allOperators = calculator.querySelectorAll(".operator");
 const equalButton = calculator.querySelector("#equal-button");
 const primaryDisplay = calculator.querySelector("#primary-display");
@@ -52,6 +52,7 @@ allOperators.forEach(button => {
             mainDisplay = operand1 + e.target.textContent;
             primaryDisplay.textContent = mainDisplay;
         }
+        decimal.classList.toggle('available');
         operation = e.target.id;
     })
 })
@@ -92,7 +93,7 @@ function operate(num1, num2, operation) {
             result = addition(num1, num2);
             break;
     }
-    return result;
+    return Number(result.toFixed(12));
 }
 
 function division(num1, num2) {
