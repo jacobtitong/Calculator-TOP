@@ -64,7 +64,7 @@ allOperators.forEach(button => {
             mainDisplay = operand1 + e.target.textContent;
             primaryDisplay.textContent = mainDisplay;
         }
-        decimal.classList.toggle('available');
+        decimal.classList.add('available');
         operation = e.target.id;
     })
 })
@@ -79,7 +79,7 @@ equalButton.addEventListener('click', (e) => {
     mainDisplay = operate(Number(operand1), Number(operand2), operation);
     primaryDisplay.textContent = mainDisplay;
 
-    decimal.classList.toggle('available');
+    decimal.classList.add('available');
 
     // Clears everything after hitting the equal button and getting the final result
     operand1 = "";
