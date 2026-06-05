@@ -3,6 +3,7 @@ let mainDisplay = "";
 let operand1 = "";
 let operand2 = "";
 let operation = "";
+let isFinalResult = false;
 
 const calculator = document.querySelector("#calculator-container");
 const allNumbers = calculator.querySelectorAll(".number");
@@ -35,6 +36,13 @@ decimal.addEventListener('click', (e) => {
 // Forms the number before adding the operator
 allNumbers.forEach(button => {
     button.addEventListener('click', (e) => {
+        // Resets the calculator when final result is given and there are no operations given by the user yet
+        if (isFinalResult && operation === "") {
+            number = "";
+            mainDisplay = "";
+            isFinalResult = false;
+        }
+
         number += e.target.textContent;
         mainDisplay += e.target.textContent;
         primaryDisplay.textContent = mainDisplay;
@@ -87,6 +95,7 @@ equalButton.addEventListener('click', (e) => {
     operation = "";
     secondaryDisplay.textContent = "...";
     number = mainDisplay;
+    isFinalResult = true;
 })
 
 deleteButton.addEventListener('click', (e) => {
