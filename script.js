@@ -1,5 +1,8 @@
 let number = "";
 let mainDisplay = "";
+let operand1 = "";
+let operand2 = "";
+let operation = "";
 
 const calculator = document.querySelector("#calculator-container");
 const allNumbers = calculator.querySelectorAll(".number");
@@ -8,9 +11,17 @@ const allOperators = calculator.querySelectorAll(".operator");
 const equalButton = calculator.querySelector("#equal-button");
 const primaryDisplay = calculator.querySelector("#primary-display");
 const secondaryDisplay = calculator.querySelector("#secondary-display");
+const deleteButton = calculator.querySelector("#delete-button");
+const clearButton = calculator.querySelector("#clear-button");
+
 
 // Allows decimal button to be used once in a number
 decimal.addEventListener('click', (e) => {
+    // Prevents clicking decimal button if no number has been typed yet
+    if (number === "") {
+        return;
+    }
+
     if (!e.target.classList.contains('available')) {
         return;
     }
@@ -33,12 +44,13 @@ allNumbers.forEach(button => {
     })
 })
 
-let operand1 = "";
-let operand2 = "";
-let operation = "";
-
 allOperators.forEach(button => {
     button.addEventListener('click', (e) => {
+        // Prevents clicking an operator if no numbers have been typed
+        if (operand1 === "" && number === "") {
+            return;
+        }
+
         if (operand1 === "") {
             operand1 = number;
             number = "";
@@ -77,8 +89,50 @@ equalButton.addEventListener('click', (e) => {
     number = mainDisplay;
 })
 
+deleteButton.addEventListener('click', (e) => {
+    if (mainDisplay === "") return;
 
+    const lastChar = mainDisplay.slice(-1);
 
+    // If user deletes decimal point, make it usable again
+    if (lastChar === ".") {
+        decimal.classList.add('available');
+    }
+
+    // If user is currently typing a number (first or second operand)
+    if (number !== "") {
+        number = number.slice(0, -1);
+        mainDisplay = mainDisplay.slice(0, -1);
+        primaryDisplay.textContent = mainDisplay || "..."; // Returns mainDisplay, otherwise "..." if the whole number is cleared after deleting
+
+        // Update live secondary preview after deleting a digit of operand2
+        if (operand1 !== "" && operation !== "") {
+            // If number becomes empty after delete, clear preview
+            if (number === "") {
+                secondaryDisplay.textContent = "...";
+            } else {
+                secondaryDisplay.textContent = operate(Number(operand1), Number(number), operation);
+            }
+        }
+    }
+    // Otherwise, if the last character is an operator (+, -, etc.)
+    else if (operand1 !== "" && operation !== "") {
+        mainDisplay = mainDisplay.slice(0, -1);
+        primaryDisplay.textContent = mainDisplay;
+
+        // Move operand1 back into number so the user can edit the first number again
+        number = operand1.toString();
+        operand1 = "";
+        operation = "";
+
+        // Check if the restored first number already contains a decimal
+        if (number.includes(".")) {
+            decimal.classList.remove('available');
+        } else {
+            decimal.classList.add('available');
+        }
+    }
+})
 
 function operate(num1, num2, operation) {
     let result;
