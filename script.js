@@ -134,6 +134,20 @@ deleteButton.addEventListener('click', (e) => {
     }
 })
 
+clearButton.addEventListener('click', (e) => {
+    operand1 = "";
+    operand2 = "";
+    operation = "";
+    number = "";
+    mainDisplay = "";
+
+    primaryDisplay.textContent = "...";
+    secondaryDisplay.textContent = "...";
+
+    // Forces the decimal to be available
+    decimal.classList.add('available');
+})
+
 function operate(num1, num2, operation) {
     let result;
     switch (operation) {
