@@ -30,9 +30,7 @@ body {
     height: 100%;
     background-color: rgb(178, 187, 170);
     display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    align-items: flex-end;
+    flex-wrap: wrap;
 }
 
 .row {
@@ -88,6 +86,7 @@ body {
 #display-screen div {
     font-family: 'Courier New', 'Courier', monospace;
     color: rgb(89, 92, 86);
+    text-align: right;
 }
 
 #display-screen #primary-display {
@@ -100,4 +99,13 @@ body {
     font-size: 20px;
     margin: 0 20px 10px;
     color: rgba(89, 92, 86, 0.589);
+}
+
+.truncate {
+    min-width: 0;
+    box-sizing: border-box;
+    width: 370px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
